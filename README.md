@@ -20,19 +20,6 @@
 
 ---
 
-## Screenshots
-
-<!-- Replace placeholders below with in-game captures before publishing to GitHub Releases / Modrinth -->
-| Multi-Window Messenger HUD | Drag-and-Drop HUD Editor |
-| :---: | :---: |
-| ![Multi-Window Chat HUD](docs/screenshots/hud-overview.png) | ![HUD Layout Editor](docs/screenshots/hud-editor.png) |
-
-| Custom Chat Filters & Live Tester | Emoji Picker & Quick Reactions |
-| :---: | :---: |
-| ![Filter Manager Screen](docs/screenshots/filter-manager.png) | ![Emoji Picker and Reactions](docs/screenshots/emoji-reactions.png) |
-
----
-
 ## Hypixel Fair Play Compliance
 
 SkyChat is **100% client-side visual and UX only**:
