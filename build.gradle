@@ -1,0 +1,105 @@
+plugins {
+	id 'net.fabricmc.fabric-loom'
+	id 'maven-publish'
+}
+
+version = "${project.property('mod_version')}+mc${stonecutter.current.version}"
+group = project.property('group')
+
+base {
+	archivesName = project.property('archives_base_name')
+}
+
+repositories {
+	mavenCentral()
+	maven {
+		name = 'TerraformersMC'
+		url = 'https://maven.terraformersmc.com/releases/'
+	}
+}
+
+loom {
+	mods {
+		"skychat" {
+			sourceSet sourceSets.main
+		}
+	}
+}
+
+dependencies {
+	// Minecraft 26.2 / 26.3 (unobfuscated official Mojang names)
+	minecraft "com.mojang:minecraft:${project.property('minecraft_version')}"
+	implementation "net.fabricmc:fabric-loader:${project.property('loader_version')}"
+
+	// Fabric API
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.property('fabric_api_version')}"
+
+	// Optional Mod Menu integration (compile-only so Mod Menu is never required at runtime)
+	compileOnly "com.terraformersmc:modmenu:${project.property('modmenu_version')}"
+
+	// JUnit 5 for headless pure-Java unit tests
+	testImplementation platform("org.junit:junit-bom:${project.property('junit_version')}")
+	testImplementation "org.junit.jupiter:junit-jupiter"
+	testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+}
+
+processResources {
+	def props = [
+			version             : project.version.toString(),
+			loader_version      : project.property('loader_version').toString(),
+			minecraft_dependency: project.property('minecraft_dependency').toString(),
+			modmenu_dependency  : project.property('modmenu_dependency').toString()
+	]
+	inputs.properties(props)
+
+	filesMatching('fabric.mod.json') {
+		expand(props)
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+	it.options.encoding = 'UTF-8'
+}
+
+tasks.named('test', Test) {
+	useJUnitPlatform()
+	testLogging {
+		events 'passed', 'skipped', 'failed'
+	}
+}
+
+java {
+	withSourcesJar()
+
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+	def archiveName = project.property('archives_base_name').toString()
+	inputs.property 'archiveName', archiveName
+
+	from(rootProject.file('LICENSE')) {
+		rename { "${it}_${archiveName}" }
+	}
+}
+
+tasks.register('buildAndCollect', Copy) {
+	group = 'build'
+	dependsOn(tasks.named('build'))
+	from(tasks.named('jar').flatMap { it.archiveFile })
+	from(tasks.named('sourcesJar').flatMap { it.archiveFile })
+	into(rootProject.layout.buildDirectory.dir('libs'))
+}
+
+publishing {
+	publications {
+		create('mavenJava', MavenPublication) {
+			from components.java
+		}
+	}
+
+	repositories {
+	}
+}

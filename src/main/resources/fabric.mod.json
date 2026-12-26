@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "skychat",
+  "version": "${version}",
+  "name": "SkyChat",
+  "description": "Modern, multi-window messenger chat HUD, custom filters, client-side timestamps, emojis, and local reactions for Hypixel SkyBlock.",
+  "authors": [
+    "ZanoKuro"
+  ],
+  "contact": {
+    "homepage": "https://github.com/ZanoKuro/skychat",
+    "sources": "https://github.com/ZanoKuro/skychat",
+    "issues": "https://github.com/ZanoKuro/skychat/issues"
+  },
+  "license": "MIT",
+  "icon": "assets/skychat/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.zanokuro.skychat.SkyChatClient"
+    ],
+    "modmenu": [
+      "dev.zanokuro.skychat.config.SkyChatModMenuIntegration"
+    ]
+  },
+  "mixins": [
+    {
+      "config": "skychat.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "minecraft": "${minecraft_dependency}",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "modmenu": "${modmenu_dependency}"
+  }
+}

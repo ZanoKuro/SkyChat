@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "dev.zanokuro.skychat.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "ChatScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}
